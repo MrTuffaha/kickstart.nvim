@@ -414,6 +414,7 @@ do
       { '<leader>t', group = '[T]oggle' },
       { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
+      { '<leader>l', group = '[L]aravel' },
     },
   }
 
@@ -777,6 +778,7 @@ do
         },
       },
     },
+    phpantom_lsp = {},
   }
 
   vim.pack.add {
@@ -915,7 +917,10 @@ do
     },
 
     sources = {
-      default = { 'lsp', 'path', 'snippets' },
+      default = { 'lsp', 'path', 'snippets', 'laravel' },
+      providers = {
+        laravel = { name = 'laravel', module = 'laravel.extensions.completion.blink', score_offset = 95 },
+      },
     },
 
     snippets = { preset = 'luasnip' },
@@ -948,7 +953,7 @@ do
   vim.pack.add { { src = gh 'nvim-treesitter/nvim-treesitter', version = 'main' } }
 
   -- Ensure basic parsers are installed
-  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' }
+  local parsers = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc', 'php', 'json', 'blade' }
   require('nvim-treesitter').install(parsers)
 
   ---@param buf integer
@@ -998,6 +1003,40 @@ do
       end
     end,
   })
+end
+
+-- ============================================================
+-- SECTION 9.5: LARAVEL
+-- Laravel project tooling (pickers, artisan, routes, etc.)
+-- ============================================================
+do
+  vim.pack.add {
+    gh 'MunifTanjim/nui.nvim',
+    gh 'nvim-neotest/nvim-nio',
+    gh 'adalessa/laravel.nvim',
+  }
+
+  require('laravel').setup {
+    features = { pickers = { provider = 'telescope' } },
+    environments = {
+      default = 'ddev',
+      definitions = {
+        {
+          name = 'ddev',
+          map = {
+            php = { 'ddev', 'exec', 'php' },
+            composer = { 'ddev', 'exec', 'composer' },
+            npm = { 'ddev', 'exec', 'npm' },
+          },
+        },
+      },
+    },
+  }
+
+  vim.keymap.set('n', '<leader>ll', function() Laravel.pickers.laravel() end, { desc = 'Laravel: Picker' })
+  vim.keymap.set('n', '<leader>la', function() Laravel.pickers.artisan() end, { desc = 'Laravel: Artisan' })
+  vim.keymap.set('n', '<leader>lr', function() Laravel.pickers.routes() end, { desc = 'Laravel: Routes' })
+  vim.keymap.set('n', '<leader>lm', function() Laravel.pickers.make() end, { desc = 'Laravel: Make' })
 end
 
 -- ============================================================
