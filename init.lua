@@ -110,7 +110,7 @@ do
   vim.o.number = true
   -- You can also add relative line numbers, to help with jumping.
   --  Experiment for yourself to see if you like it!
-  -- vim.o.relativenumber = true
+  vim.o.relativenumber = true
 
   -- Enable mouse mode, can be useful for resizing splits for example!
   vim.o.mouse = 'a'
@@ -779,6 +779,7 @@ do
       },
     },
     phpantom_lsp = {},
+    ansiblels = {},
   }
 
   vim.pack.add {
@@ -1005,6 +1006,21 @@ do
   })
 end
 
+-- ============================================================
+-- SECTION 9.4: ANSIBLE
+-- Ansible projects
+-- ============================================================
+do
+  vim.filetype.add {
+    pattern = {
+      ['.*/playbooks/.*%.ya?ml'] = 'yaml.ansible',
+      ['.*/roles/.*/tasks/.*%.ya?ml'] = 'yaml.ansible',
+      ['.*/roles/.*/handlers/.*%.ya?ml'] = 'yaml.ansible',
+      ['.*/group_vars/.*'] = 'yaml.ansible',
+      ['.*/host_vars/.*'] = 'yaml.ansible',
+    },
+  }
+end
 -- ============================================================
 -- SECTION 9.5: LARAVEL
 -- Laravel project tooling (pickers, artisan, routes, etc.)
